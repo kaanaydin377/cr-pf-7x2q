@@ -14,8 +14,7 @@ res.boxes=[...c.querySelectorAll('input[type=checkbox]')].filter(i=>i.checked).m
 const ok=JSON.stringify(res.boxes)===JSON.stringify(['Product title','Description','Tags'])&&res.tags==13&&res.title===window.__D.t;
 res.ok=ok;
 if(ok && window.__AUTO){
-  [...document.querySelectorAll('button')].find(b=>b.innerText.trim()==='Publish').click();
-  let cf; for(let i=0;i<24&&!cf;i++){await sl(500); cf=[...document.querySelectorAll('button')].find(b=>b.innerText.trim()==='Confirm');} res.confirm=!!cf; cf&&cf.click(); await sl(6000);
+  let cf; for(let t=0;t<3&&!cf;t++){ [...document.querySelectorAll('button')].find(b=>b.innerText.trim()==='Publish').click(); for(let i=0;i<16&&!cf;i++){await sl(500); cf=[...document.querySelectorAll('button')].find(b=>b.innerText.trim()==='Confirm');} } res.confirm=!!cf; cf&&cf.click(); await sl(6000);
   res.url=location.pathname;
 }
 delete res.descHead; return res;
