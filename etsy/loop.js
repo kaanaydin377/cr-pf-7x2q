@@ -5,9 +5,9 @@ const AF=Object.getPrototypeOf(async function(){}).constructor;
 const out=[];
 for(const pid of window.__LIST){
   let a=null;
-  for(let pg=0;pg<8&&!a;pg++){
-    for(let i=0;i<20;i++){ a=document.querySelector('a[href$="product-details/'+pid+'"]'); if(a||document.querySelectorAll('a[href*="product-details"]').length) break; await sl(500);}
-    a=document.querySelector('a[href$="product-details/'+pid+'"]');
+  for(let pg=0;pg<9&&!a;pg++){
+    for(let i=0;i<20;i++){ a=document.querySelector('a[href*="product-details/'+pid+'"]'); if(a||document.querySelectorAll('a[href*="product-details"]').length) break; await sl(500);}
+    a=document.querySelector('a[href*="product-details/'+pid+'"]');
     if(!a){ const nums=[...document.querySelectorAll('a.page-number')]; const cur=nums.findIndex(x=>x.classList.contains('active')||x.getAttribute('aria-current')); const n=nums.find(x=>x.textContent.trim()===String(pg+1)); if(!n)break; n.click(); await sl(3500);} }
   if(!a){out.push({pid,err:'notfound'});break;}
   a.click();
