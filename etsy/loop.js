@@ -1,5 +1,5 @@
 const sl=ms=>new Promise(r=>setTimeout(r,ms));
-const B='https://raw.githubusercontent.com/kaanaydin377/cr-pf-7x2q/81f8cb59de4a4d7bf156a8a97eed414a5657b6e1/etsy/';
+const B='https://raw.githubusercontent.com/kaanaydin377/cr-pf-7x2q/d04843e29b593efd24c0c0d6527ab7153ca1aa5e/etsy/';
 const RUN=await (await fetch(B+'run.js')).text();
 const AF=Object.getPrototypeOf(async function(){}).constructor;
 const out=window.__OUT=[]; window.__DONE=false;
