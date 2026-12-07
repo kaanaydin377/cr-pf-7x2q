@@ -6,10 +6,13 @@ const out=window.__OUT=[]; window.__DONE=false;
 (async()=>{
 for(const pid of window.__LIST){
   let a=null;
-  for(let pg=0;pg<9&&!a;pg++){
-    for(let i=0;i<20;i++){ a=document.querySelector('a[href*="product-details/'+pid+'"]'); if(a||document.querySelectorAll('a[href*="product-details"]').length) break; await sl(500);}
-    a=document.querySelector('a[href*="product-details/'+pid+'"]');
-    if(!a){ const nums=[...document.querySelectorAll('a.page-number')]; const cur=nums.findIndex(x=>x.classList.contains('active')||x.getAttribute('aria-current')); const n=nums.find(x=>x.textContent.trim()===String(pg+1)); if(!n)break; n.click(); await sl(3500);} }
+  const find=()=>document.querySelector('a[href*="product-details/'+pid+'"]');
+  const curp=()=>+(location.pathname.match(/products\/(\d+)/)||[0,0])[1];
+  const clickNum=async n=>{const x=[...document.querySelectorAll('a.page-number')].find(e=>e.textContent.trim()===String(n)); if(!x) return false; x.click(); for(let i=0;i<20;i++){await sl(500); if(curp()===n&&document.querySelectorAll('a[href*="product-details"]').length) break;} await sl(1500); return true;};
+  for(let i=0;i<20&&!document.querySelectorAll('a[href*="product-details"]').length;i++) await sl(500);
+  a=find();
+  if(!a&&curp()!==1){ await clickNum(1); a=find(); }
+  for(let k=0;k<10&&!a;k++){ if(!(await clickNum(curp()+1))) break; a=find(); }
   if(!a){out.push({pid,err:'notfound'});break;}
   a.click();
   let ok=false;
