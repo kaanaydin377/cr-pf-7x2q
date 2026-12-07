@@ -15,7 +15,7 @@ for(let i=0;i<srcs.length;i++){
 }
 
 
-const cfb=[...dlg().querySelectorAll('button')].find(b=>b.innerText.trim()==='Confirm'); cfb.click(); await sl(3000);
+for(let t=0;t<8&&dlg();t++){ const cfb=[...dlg().querySelectorAll('button')].find(b=>b.innerText.trim()==='Confirm'); cfb&&cfb.click(); await sl(2500);} await sl(1500);
 const B2='https://raw.githubusercontent.com/kaanaydin377/cr-pf-7x2q/13c5c02b25c31e8593c18f7d668fa2a75c0cb035/etsy/n7/';
 const N=await (await fetch(B2+'n7.json')).json(); const D=N[window.__K];
 let ti; for(let i=0;i<30&&!ti;i++){await sl(500); ti=[...document.querySelectorAll('input[id^=pfy-input]')].find(i=>i.type==='text'&&i.placeholder!=='Add tag');}
