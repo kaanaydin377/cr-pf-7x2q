@@ -4,11 +4,15 @@ const RUN=await (await fetch(B+'run.js')).text();
 const AF=Object.getPrototypeOf(async function(){}).constructor;
 const out=[];
 for(const pid of window.__LIST){
-  const oldEl=document.querySelector('#pfy-input-1');
-  history.pushState({},'', '/app/product-details/'+pid);
-  dispatchEvent(new PopStateEvent('popstate',{state:{}}));
+  let a=null;
+  for(let pg=0;pg<8&&!a;pg++){
+    for(let i=0;i<20;i++){ a=document.querySelector('a[href$="product-details/'+pid+'"]'); if(a||document.querySelectorAll('a[href*="product-details"]').length) break; await sl(500);}
+    a=document.querySelector('a[href$="product-details/'+pid+'"]');
+    if(!a){ const nums=[...document.querySelectorAll('a.page-number')]; const cur=nums.findIndex(x=>x.classList.contains('active')||x.getAttribute('aria-current')); const n=nums.find(x=>x.textContent.trim()===String(pg+1)); if(!n)break; n.click(); await sl(3500);} }
+  if(!a){out.push({pid,err:'notfound'});break;}
+  a.click();
   let ok=false;
-  for(let i=0;i<40;i++){ await sl(500); const e=document.querySelector('#pfy-input-1'); if(e&&e!==oldEl&&location.pathname.endsWith(pid)&&document.querySelector('textarea')?.value){ok=true;break;} }
+  for(let i=0;i<40;i++){ await sl(500); if(location.pathname.endsWith(pid)&&document.querySelector('#pfy-input-1')&&document.querySelector('textarea')?.value){ok=true;break;} }
   if(!ok){out.push({pid,err:'load'});break;}
   await sl(2500);
   window.__AUTO=1;
