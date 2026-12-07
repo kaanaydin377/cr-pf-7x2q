@@ -1,7 +1,7 @@
 const sl=ms=>new Promise(r=>setTimeout(r,ms));
 for(let i=0;i<30&&![...document.querySelectorAll('input[id^=pfy-input]')].find(i=>i.type==='text'&&i.placeholder!=='Add tag');i++) await sl(500);
 await sl(1500);
-const B='https://raw.githubusercontent.com/kaanaydin377/cr-pf-7x2q/c496a30b1d8ad57cd1f65102dd7e5f64d082d26a/etsy/';
+const B='https://raw.githubusercontent.com/kaanaydin377/cr-pf-7x2q/4a88fed913f0dffd8e5e88e1739f60b7acbf1fb4/etsy/';
 const ALL=await (await fetch(B+'yeni.json')).json();
 const JS=(await (await fetch(B+'apply.js')).text()).replace(/\n\(\{title/,'\nreturn ({title');
 const pid=location.pathname.split('/').pop(); window.__D=ALL[pid];
