@@ -1,5 +1,5 @@
 const sl=ms=>new Promise(r=>setTimeout(r,ms));
-const B='https://raw.githubusercontent.com/kaanaydin377/cr-pf-7x2q/d04843e29b593efd24c0c0d6527ab7153ca1aa5e/etsy/';
+const B='https://raw.githubusercontent.com/kaanaydin377/cr-pf-7x2q/26c641438612905b874ee5e5fa1d210e3b75edb7/etsy/';
 const RUN=await (await fetch(B+'run.js')).text();
 const AF=Object.getPrototypeOf(async function(){}).constructor;
 const out=window.__OUT=[]; window.__DONE=false;
@@ -22,7 +22,7 @@ for(const pid of window.__LIST){
   window.__AUTO=1;
   let r; try{ r=await new AF(RUN)(); }catch(e){ r={err:String(e)}; }
   out.push({pid, ok:r.ok, confirm:r.confirm, tags:r.tags, boxes:r.boxes&&r.boxes.length, d:r.descLen, err:r.err});
-  if(!r.ok||!r.confirm){ if(!location.pathname.includes('/store/products')){ break; } }
+  if(!r.ok||!r.confirm){ const bb=[...document.querySelectorAll('a,button')].find(x=>/Back to products|^Products$/.test(x.innerText.trim())); history.back(); await sl(5000); if(!document.querySelectorAll('a.page-number').length) break; }
   await sl(window.__GAP||15000);
 }
 window.__DONE=true;})();
