@@ -2,7 +2,8 @@ const sl=ms=>new Promise(r=>setTimeout(r,ms));
 const B='https://raw.githubusercontent.com/kaanaydin377/cr-pf-7x2q/81f8cb59de4a4d7bf156a8a97eed414a5657b6e1/etsy/';
 const RUN=await (await fetch(B+'run.js')).text();
 const AF=Object.getPrototypeOf(async function(){}).constructor;
-const out=[];
+const out=window.__OUT=[]; window.__DONE=false;
+(async()=>{
 for(const pid of window.__LIST){
   let a=null;
   for(let pg=0;pg<9&&!a;pg++){
@@ -21,4 +22,5 @@ for(const pid of window.__LIST){
   if(!r.ok||!r.confirm) break;
   await sl(window.__GAP||15000);
 }
-return out;
+window.__DONE=true;})();
+return 'started';
