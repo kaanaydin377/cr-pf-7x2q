@@ -12,7 +12,7 @@ for(const pid of window.__LIST){
   if(!a){out.push({pid,err:'notfound'});break;}
   a.click();
   let ok=false;
-  for(let i=0;i<40;i++){ await sl(500); if(location.pathname.endsWith(pid)&&document.querySelector('#pfy-input-1')&&document.querySelector('textarea')?.value){ok=true;break;} }
+  for(let i=0;i<40;i++){ await sl(500); if(location.pathname.endsWith(pid)&&[...document.querySelectorAll('input[id^=pfy-input]')].find(i=>i.type==='text'&&i.placeholder!=='Add tag')&&document.querySelector('textarea')?.value){ok=true;break;} }
   if(!ok){out.push({pid,err:'load'});break;}
   await sl(2500);
   window.__AUTO=1;

@@ -1,6 +1,6 @@
 const D=window.__D;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const ti=document.querySelector('#pfy-input-1'), ta=document.querySelector('textarea');
+const ti=[...document.querySelectorAll('input[id^=pfy-input]')].find(i=>i.type==='text'&&i.placeholder!=='Add tag'), ta=document.querySelector('textarea');
 const old=ta.value;
 const P=old.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);
 const seg1=D.t.split(',')[0];
@@ -21,7 +21,7 @@ if(D.k==='tablo'){
 const setv=(el,v)=>{el.focus();el.select();document.execCommand('insertText',false,v);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('blur',{bubbles:true}));};
 setv(ti,D.t); await sleep(300); setv(ta,desc); await sleep(300);
 const clr=[...document.querySelectorAll('button,a,span')].find(e=>e.textContent.trim()==='Clear all'); clr&&clr.click(); await sleep(500);
-const tin=document.querySelector('#pfy-input-2');
+const tin=document.querySelector('input[placeholder="Add tag"]');
 for(const g of D.g){tin.focus();document.execCommand('insertText',false,g);tin.dispatchEvent(new Event('input',{bubbles:true}));tin.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',code:'Enter',keyCode:13,bubbles:true}));tin.dispatchEvent(new KeyboardEvent('keyup',{key:'Enter',code:'Enter',keyCode:13,bubbles:true}));await sleep(150);}
 await sleep(500);
 const tags=[...document.querySelectorAll('*')].filter(e=>e.children.length===0&&D.g.includes(e.textContent.trim())).map(e=>e.textContent.trim());

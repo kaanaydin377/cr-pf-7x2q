@@ -1,5 +1,5 @@
 const sl=ms=>new Promise(r=>setTimeout(r,ms));
-for(let i=0;i<30&&!document.querySelector('#pfy-input-1');i++) await sl(500);
+for(let i=0;i<30&&![...document.querySelectorAll('input[id^=pfy-input]')].find(i=>i.type==='text'&&i.placeholder!=='Add tag');i++) await sl(500);
 await sl(1500);
 const B='https://raw.githubusercontent.com/kaanaydin377/cr-pf-7x2q/c496a30b1d8ad57cd1f65102dd7e5f64d082d26a/etsy/';
 const ALL=await (await fetch(B+'yeni.json')).json();
