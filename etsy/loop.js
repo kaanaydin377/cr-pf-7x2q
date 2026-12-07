@@ -13,16 +13,16 @@ for(const pid of window.__LIST){
   a=find();
   if(!a&&curp()!==1){ await clickNum(1); a=find(); }
   for(let k=0;k<10&&!a;k++){ if(!(await clickNum(curp()+1))) break; a=find(); }
-  if(!a){out.push({pid,err:'notfound'});break;}
+  if(!a){out.push({pid,err:'notfound'});continue;}
   a.click();
   let ok=false;
-  for(let i=0;i<40;i++){ await sl(500); if(location.pathname.endsWith(pid)&&[...document.querySelectorAll('input[id^=pfy-input]')].find(i=>i.type==='text'&&i.placeholder!=='Add tag')&&document.querySelector('textarea')?.value){ok=true;break;} }
-  if(!ok){out.push({pid,err:'load'});break;}
+  for(let i=0;i<60;i++){ await sl(500); if(document.body.innerText.includes("couldn't load this product")) break; if(location.pathname.endsWith(pid)&&[...document.querySelectorAll('input[id^=pfy-input]')].find(i=>i.type==='text'&&i.placeholder!=='Add tag')&&document.querySelector('textarea')?.value){ok=true;break;} }
+  if(!ok){out.push({pid,err:'load'}); const bb=[...document.querySelectorAll('a,button')].find(x=>x.innerText.trim()==='Back to products'); if(bb){bb.click(); await sl(5000); continue;} break;}
   await sl(2500);
   window.__AUTO=1;
   let r; try{ r=await new AF(RUN)(); }catch(e){ r={err:String(e)}; }
   out.push({pid, ok:r.ok, confirm:r.confirm, tags:r.tags, boxes:r.boxes&&r.boxes.length, d:r.descLen, err:r.err});
-  if(!r.ok||!r.confirm) break;
+  if(!r.ok||!r.confirm){ if(!location.pathname.includes('/store/products')){ break; } }
   await sl(window.__GAP||15000);
 }
 window.__DONE=true;})();
