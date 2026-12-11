@@ -68,17 +68,17 @@ for k, v in T.items():
     out[k] = dict(k="tablo", t=v["t"], d=d, g=v["g"])
 
 G = {
- "itsmyturn": dict(n="Black Leopard", q="It's my turn", s="A black leopard with ice blue eyes and a diamond chain, printed large on the back and fading softly into the fabric, with a small CRDISTRICT line below.", kw=["black leopard","its my turn","dark animal"]),
+ "itsmyturn": dict(n="Black Leopard", q="It's My Turn", s="A black leopard with ice blue eyes and a diamond chain, printed large on the back and fading softly into the fabric, with a small CRDISTRICT line below.", kw=["black leopard","its my turn","dark animal"]),
  "hungerfear": dict(n="Tiger", q="Hunger Over Fear", s="A roaring tiger in bold orange brush strokes with a handwritten script quote, printed large on the back and fading softly into the fabric, with a small CRDISTRICT line below.", kw=["tiger","hunger over fear","roaring tiger"]),
  "biggerone": dict(n="Lion Cub", q="A Bigger One Someday", s="A small lion cub peeking over a cream classic car in textured painting style, printed large on the back and fading softly into the fabric, with a small CRDISTRICT line below.", kw=["lion cub","bigger one someday","dream big"]),
 }
 for k, v in G.items():
     for typ in ["tee", "hd"]:
         if typ == "tee":
-            t = f'{v["n"]} Graphic T-Shirt, {v["q"]} Back Print, Black Streetwear Tee'
+            t = f'{v["n"]} Graphic T-Shirt, {v["q"]} Back Print, {"Dark" if "Black" in v["n"] else "Black"} Streetwear Tee'
             g = [f'{v["kw"][0]} shirt'[:20], f'{v["kw"][1]}'[:20], f'{v["kw"][2]} tee'[:20], "motivational shirt", "gym shirt", "hustle shirt", "dark aesthetic tee", "oversized tee", "back print shirt", "streetwear tee", "graphic tee", "unisex t-shirt", "gift for him"]
         else:
-            t = f'{v["n"]} Graphic Hoodie, {v["q"]} Back Print, Black Pullover Sweatshirt'
+            t = f'{v["n"]} Graphic Hoodie, {v["q"]} Back Print, {"Dark" if "Black" in v["n"] else "Black"} Pullover Sweatshirt'
             g = [f'{v["kw"][0]} hoodie'[:20], f'{v["kw"][1]}'[:20], f'{v["kw"][2]} hoodie'[:20], "motivational hoodie", "gym hoodie", "hustle sweatshirt", "dark aesthetic", "back print hoodie", "streetwear hoodie", "graphic hoodie", "cozy pullover", "unisex sweatshirt", "gift for him"]
         what = "shirt" if typ == "tee" else "hoodie"
         head = f'{t.split(",")[0]}. "{v["q"]}."\n\n{v["s"]} Minimal CR signature on the left chest.\n\nMade to order just for you, with free shipping. See the size chart in the photos before you order.\n\nABOUT THE DESIGN\nOriginal CRDistrict design, made with the help of AI tools and finished by hand. No real person or brand is shown. Print placement may vary slightly because each {what} is printed by hand.'
